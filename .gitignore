@@ -1,0 +1,46 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- Node ----
+node_modules/
+
+# ---- 前端 ----
+/web/dist/
+.pnpm-store/
+web/pnpm-workspace.yaml
+
+# ---- IDE / 本地工具 ----
+.idea/
+.vscode/
+.claude/
+.kiro/
+.workbuddy/
+
+# ---- 运行时数据与日志 ----
+*.log
+backend/backups/
+backend/data/
+scripts/sync/logs/
+
+# ---- 密钥与本地配置（永不提交）----
+# 根目录 .env 是 docker compose 的本地配置；前端 web/.env* 是构建配置，需要提交
+/.env
+backend/conf/config.ini
+*.pem
+*.key
+*.p12
+
+# ---- GitHub Copilot CLI 二进制与 FFI 运行时（构建期从 npm 获取，不入库）----
+backend/copilot
+backend/copilot_runtime/
+
+# ---- 临时文件 ----
+web/.tmp_*.png
+.tmp_*.py
+.tmp_ssh.py
+
+# ---- 本地镜像发布记录（deploy.sh 生成，每台机器不同）----
+.release-history.tsv

@@ -1,0 +1,16 @@
+[
+    {
+        "name": "管理员",
+        "key": "admin",
+        "sort": 1,
+        "status": true,
+        "remark": null
+    },
+    {
+        "name": "普通用户",
+        "key": "user",
+        "sort": 2,
+        "status": true,
+        "remark": null
+    }
+]

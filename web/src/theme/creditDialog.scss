@@ -1,0 +1,522 @@
+/**
+ * 资信库「新增 / 编辑」弹窗统一样式
+ * ---------------------------------------------------------------------------
+ * 把「企业信息」标签页已有的视觉语言（白面板 / #e5eaf3 描边 / 8px 圆角 /
+ * 柔和投影 / 克制的强调色）提炼成弹窗外壳，供其余标签页复用。
+ *
+ * 这些弹窗做的是同一件事：对着扫描件把纸面信息逐字段著录进来。
+ * 因此核心布局是「凭证 | 著录」分栏——左栏 sticky 固定原件，右栏填写字段，
+ * 录入时原件始终在视野内。未上传时左栏拖拽区独占整个弹窗。
+ *
+ * 结构约定：
+ *   .credit-edit-dialog            弹窗外壳（圆角、头/体/脚、滚动区）
+ *   .credit-subtitle               标题下的一句话说明（这条材料喂给标书哪一章）
+ *   .credit-split                  凭证 | 著录 分栏容器（.is-empty 时拖拽区独占）
+ *     .credit-evidence             左栏：扫描件，sticky
+ *     .credit-record               右栏：著录字段
+ *   .credit-grid                   字段栅格，两列；.is-wide 跨整行
+ *   .credit-section                分区卡片（人员管理等字段多的场景）
+ *   .credit-section-title          分节标题（前置强调色短竖条）
+ *   .credit-drop                   拖拽区（未传件）
+ *   .credit-file                   已传件凭证卡（.credit-file__tool 为操作按钮）
+ *   .credit-actions                底部按钮组
+ */
+
+.credit-edit-dialog {
+	/* 设计令牌 —— 全部收敛在这里，改主题只改这一段 */
+	--credit-ink: #1f2937;
+	--credit-label: #475569;
+	--credit-muted: #94a3b8;
+	--credit-line: #e5eaf3;
+	--credit-cloth: #f6f8fb;
+	--credit-accent: var(--el-color-primary, #409eff);
+	--credit-tint: var(--el-color-primary-light-9, #ecf5ff);
+	--credit-danger: var(--el-color-danger, #f56c6c);
+	--credit-radius: 8px;
+
+	/* Element 默认把弹窗从顶部推下 15vh，这里收紧 */
+	--el-dialog-margin-top: 8vh;
+
+	overflow: hidden;
+	border-radius: 12px;
+
+	/* 弹窗骨架
+	--------------------------------------- */
+	.el-dialog__header {
+		margin: 0;
+		padding: 18px 24px 14px;
+		border-bottom: 1px solid var(--credit-line);
+	}
+
+	.el-dialog__title {
+		color: var(--credit-ink);
+		font-size: 17px;
+		font-weight: 600;
+		line-height: 26px;
+	}
+
+	.el-dialog__headerbtn {
+		top: 16px;
+		right: 18px;
+	}
+
+	.el-dialog__body {
+		max-height: min(62vh, 620px);
+		padding: 18px 24px 22px;
+		overflow-y: auto;
+		color: var(--credit-ink);
+	}
+
+	.el-dialog__footer {
+		padding: 14px 24px;
+		border-top: 1px solid var(--credit-line);
+		background: #fbfcfe;
+	}
+
+	/* 标题下的一句话说明 */
+	.credit-subtitle {
+		margin: 0 0 18px;
+		color: var(--credit-muted);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	/* 凭证 | 著录 分栏
+	--------------------------------------- */
+	.credit-split {
+		display: flex;
+		gap: 24px;
+		align-items: flex-start;
+	}
+
+	.credit-evidence {
+		position: sticky;
+		top: 0;
+		flex: 0 0 320px;
+		align-self: flex-start;
+	}
+
+	.credit-record {
+		flex: 1;
+		min-width: 0;
+	}
+
+	/* 还没传件：拖拽区独占弹窗，此时著录字段无源可抄 */
+	.credit-split.is-empty {
+		display: block;
+
+		.credit-evidence {
+			position: static;
+			width: 100%;
+		}
+
+		.credit-record {
+			display: none;
+		}
+
+		.credit-drop {
+			min-height: 300px;
+		}
+	}
+
+	/* 分节标题 —— 短竖条编码「这是一组字段」，不是装饰 */
+	.credit-section-title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 14px;
+		color: var(--credit-ink);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 22px;
+
+		&::before {
+			content: '';
+			width: 3px;
+			height: 14px;
+			border-radius: 2px;
+			background: var(--credit-accent);
+		}
+	}
+
+	/* 字段栅格
+	--------------------------------------- */
+	.credit-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 20px;
+	}
+
+	.credit-grid > .is-wide {
+		grid-column: 1 / -1;
+	}
+
+	/* 一个字段里叠两项控件（如「长期有效」勾选框 + 日期范围） */
+	.credit-field-stack {
+		display: flex;
+		width: 100%;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.credit-field-stack .el-checkbox {
+		height: 20px;
+		margin-right: 0;
+	}
+
+	/* 表单控件
+	--------------------------------------- */
+	.credit-edit-form {
+		.el-form-item {
+			margin-bottom: 18px;
+		}
+
+		.el-form-item__label {
+			padding-bottom: 6px;
+			color: var(--credit-label);
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 20px;
+		}
+
+		.el-form-item__error {
+			padding-top: 4px;
+			font-size: 12px;
+		}
+
+		.el-input,
+		.el-select,
+		.el-date-editor {
+			width: 100%;
+		}
+
+		.el-input__wrapper,
+		.el-textarea__inner,
+		.el-select__wrapper {
+			border-radius: 6px;
+		}
+
+		.el-textarea__inner {
+			line-height: 22px;
+		}
+	}
+
+	/* 数据型字段（证书编号 / 统一信用代码 / 金额）用等宽数字，
+	   便于拿眼睛与纸质件逐位核对 */
+	.field-code .el-input__inner,
+	.field-num .el-input__inner {
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.02em;
+	}
+
+	.field-code .el-input__inner {
+		font-weight: 500;
+	}
+
+	/* 分区卡片（人员管理等字段分组） */
+	.credit-section {
+		padding: 18px;
+		border: 1px solid var(--credit-line);
+		border-radius: var(--credit-radius);
+		background: #fff;
+
+		& + .credit-section {
+			margin-top: 14px;
+		}
+	}
+
+	/* 上传：拖拽区
+	--------------------------------------- */
+	.credit-upload {
+		margin-bottom: 0;
+	}
+
+	.credit-upload .el-form-item__content {
+		display: block;
+		line-height: normal;
+	}
+
+	.credit-upload .el-upload {
+		width: 100%;
+	}
+
+	/* 剥掉 Element 默认 dragger 的边框与内边距，交给 .credit-drop 接管 */
+	.credit-upload .el-upload-dragger {
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.credit-drop {
+		display: flex;
+		min-height: 240px;
+		padding: 28px 20px;
+		border: 1px dashed #c3cede;
+		border-radius: var(--credit-radius);
+		background: linear-gradient(180deg, #fbfdff 0%, var(--credit-cloth) 100%);
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		text-align: center;
+		transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+	}
+
+	.credit-drop:hover {
+		border-color: var(--credit-accent);
+		background: var(--credit-tint);
+		transform: translateY(-1px);
+	}
+
+	.credit-drop__icon {
+		color: var(--credit-accent);
+		font-size: 34px;
+	}
+
+	.credit-drop__title {
+		color: var(--credit-ink);
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 22px;
+	}
+
+	.credit-drop__hint {
+		max-width: 300px;
+		color: var(--credit-muted);
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.credit-drop__note {
+		color: var(--credit-accent);
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	/* 上传：已传件凭证卡
+	--------------------------------------- */
+	.credit-upload .el-upload-list {
+		margin: 0;
+	}
+
+	.credit-upload .el-upload-list__item,
+	.credit-upload .el-upload-list--picture .el-upload-list__item {
+		width: 100%;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		border-radius: var(--credit-radius);
+	}
+
+	/* 自定义 #file 插槽已覆盖默认内容，兜底隐藏遗留状态标记 */
+	.credit-upload .el-upload-list__item-status-label {
+		display: none !important;
+	}
+
+	.credit-file {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+		border: 1px solid var(--credit-line);
+		border-radius: var(--credit-radius);
+		background: var(--credit-cloth);
+		cursor: pointer;
+		transition: border-color 0.18s ease, box-shadow 0.18s ease;
+	}
+
+	.credit-file:hover {
+		border-color: var(--credit-accent);
+		box-shadow: 0 10px 24px rgba(31, 41, 55, 0.1);
+	}
+
+	.credit-file__media {
+		display: flex;
+		min-height: 240px;
+		max-height: 340px;
+		align-items: center;
+		justify-content: center;
+		background: #fff;
+	}
+
+	.credit-file__img {
+		display: block;
+		width: 100%;
+		max-height: 340px;
+		object-fit: contain;
+	}
+
+	.credit-file__fallback {
+		padding: 24px 16px;
+		color: var(--credit-muted);
+		font-size: 13px;
+		word-break: break-all;
+	}
+
+	.credit-file__name {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 12px;
+		border-top: 1px solid var(--credit-line);
+		background: #fff;
+		color: var(--credit-label);
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.credit-file__name span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* 操作按钮常驻可见——删错件是高频修正动作，藏在 hover 里得不偿失 */
+	.credit-file__tools {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		display: flex;
+		gap: 6px;
+	}
+
+	.credit-file__tool {
+		display: inline-flex;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+		color: var(--credit-label);
+		cursor: pointer;
+		align-items: center;
+		justify-content: center;
+		font-size: 15px;
+		transition: background 0.18s ease, color 0.18s ease;
+	}
+
+	.credit-file__tool:hover {
+		background: #fff;
+		color: var(--credit-ink);
+	}
+
+	.credit-file__tool:focus-visible {
+		outline: 2px solid var(--credit-accent);
+		outline-offset: 2px;
+	}
+
+	.credit-file__tool.is-danger:hover {
+		background: var(--credit-danger);
+		color: #fff;
+	}
+
+	/* 分步向导（商务模板管理）—— 步骤是真实先后关系，编号在此承载信息
+	--------------------------------------- */
+	.credit-steps {
+		display: flex;
+		margin-bottom: 20px;
+		gap: 8px;
+	}
+
+	.credit-step {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 14px;
+		border: 1px solid var(--credit-line);
+		border-radius: var(--credit-radius);
+		background: #fff;
+		color: var(--credit-muted);
+		font-size: 13px;
+		line-height: 18px;
+		transition: border-color 0.18s ease, color 0.18s ease;
+
+		&::before {
+			content: attr(data-step);
+			display: inline-flex;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: var(--credit-cloth);
+			color: var(--credit-muted);
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+			font-weight: 600;
+		}
+	}
+
+	.credit-step.is-active {
+		border-color: var(--credit-accent);
+		color: var(--credit-ink);
+		font-weight: 600;
+
+		&::before {
+			background: var(--credit-accent);
+			color: #fff;
+		}
+	}
+
+	.credit-step.is-done {
+		color: var(--credit-label);
+
+		&::before {
+			background: var(--credit-tint);
+			color: var(--credit-accent);
+		}
+	}
+
+	/* 底部按钮
+	--------------------------------------- */
+	.credit-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 10px;
+	}
+
+	.credit-actions .el-button {
+		min-width: 88px;
+		margin: 0;
+	}
+}
+
+/* 窄屏：分栏回落为上下排布
+--------------------------------------- */
+@media (max-width: 1400px) {
+	.credit-edit-dialog {
+		.credit-split {
+			display: block;
+		}
+
+		.credit-evidence {
+			position: static;
+			width: 100%;
+			margin-bottom: 20px;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	.credit-edit-dialog {
+		--el-dialog-width: 94% !important;
+
+		.credit-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.credit-edit-dialog *,
+	.credit-edit-dialog *::before,
+	.credit-edit-dialog *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

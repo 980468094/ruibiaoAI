@@ -1,0 +1,1662 @@
+[
+    {
+        "name": "AI标书编写",
+        "icon": "iconfont icon-shuju",
+        "sort": 1,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/home",
+        "component": "system/documentSet/add_bak",
+        "component_name": "home",
+        "status": true,
+        "cache": false,
+        "visible": true,
+        "parent": null,
+        "children": [],
+        "menu_button": [
+            {
+                "name": "创建任务",
+                "value": "task_bid:Create",
+                "api": "/api/task_bid/",
+                "method": 1
+            },
+            {
+                "name": "字符串目录转json",
+                "value": "writecataloguefulljson:Search",
+                "api": "/api/writecataloguefulljson/",
+                "method": 0
+            },
+            {
+                "name": "完整目录生成",
+                "value": "writecataloguefull:Search",
+                "api": "/api/writecataloguefull/",
+                "method": 0
+            },
+            {
+                "name": "开始解析文档",
+                "value": "taskbidanaly:Search",
+                "api": "/api/taskbidanaly/",
+                "method": 0
+            },
+            {
+                "name": "招标解析",
+                "value": "analy_bid:Create",
+                "api": "/api/analybid/",
+                "method": 0
+            },
+            {
+                "name": "正文导出",
+                "value": "content_export:Export",
+                "api": "/api/exportbid/",
+                "method": 1
+            },
+            {
+                "name": "正文改写",
+                "value": "rewrite_content:Update",
+                "api": "/api/rewritecontent/",
+                "method": 0
+            },
+            {
+                "name": "正文更新",
+                "value": "save_content:Update",
+                "api": "/api/writecontentf/save_content/",
+                "method": 3
+            },
+            {
+                "name": "正文生成",
+                "value": "writecontent:Create",
+                "api": "/api/writecontent/",
+                "method": 1
+            },
+            {
+                "name": "目录思路更新",
+                "value": "writecatalougedetail:Update",
+                "api": "/api/writecatalougedetail/",
+                "method": 2
+            },
+            {
+                "name": "目录思路生成",
+                "value": "writecatalougedetail:Create",
+                "api": "/api/writecatalougedetail/",
+                "method": 0
+            },
+            {
+                "name": "章节目录生成",
+                "value": "writecatalogue:Create",
+                "api": "/api/writecatalogue/",
+                "method": 0
+            },
+            {
+                "name": "获取当前已编写章节和字数",
+                "value": "getcatainfo:Search",
+                "api": "/api/getcatainfo/",
+                "method": 0
+            }
+        ],
+        "menu_field": []
+    },
+    {
+        "name": "企业资信库",
+        "icon": "iconfont icon-diannao101",
+        "sort": 2,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/api/credit/libraries/",
+        "component": "system/creditInformation/index",
+        "component_name": "credit/libraries",
+        "status": true,
+        "cache": true,
+        "visible": true,
+        "parent": null,
+        "children": [
+            {
+                "name": "企业信息",
+                "icon": "",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{credit_id}/company-info/",
+                "component": "system/creditInformation/baseInfo/index",
+                "component_name": "credit/libraries/{credit_id}/company-info",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {"name": "删除",  "value": "company-info:Delete",   "api": "/api/credit/company_info/{id}/", "method": 3},
+                    {"name": "新增",  "value": "company-info:Create",   "api": "/api/credit/company_info/", "method": 1},
+                    {"name": "查询",  "value": "company-info:Search",   "api": "/api/credit/company_info/", "method": 0},
+                    {"name": "编辑",  "value": "company-info:Update",   "api": "/api/credit/company_info/{id}/", "method": 2},
+                    {"name": "ocr",  "value": "OCR:Create",   "api": "/api/credit/company_info/ocr/", "method": 1}
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "企业资质",
+                "icon": "",
+                "sort": 2,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{credit_id}/qualifications/",
+                "component": "system/creditInformation/businessLicense/index",
+                "component_name": "credit/libraries/{credit_id}/qualifications",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "删除",
+                        "value": "qualifications:Delete",
+                        "api": "/api/credit/qualifications/{qua_id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "qualifications:Create",
+                        "api": "/api/credit/libraries/{credit_id}/qualifications/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "qualifications:Search",
+                        "api": "/api/credit/libraries/{credit_id}/qualifications/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑资质",
+                        "value": "qualifications:Update",
+                        "api": "/api/credit/qualifications/{qua_id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "qualifications:Retrieve",
+                        "api": "/api/credit/qualifications/{qua_id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "资质检索",
+                        "value": "qualifications:Find",
+                        "api": "/api/credit/qualifications/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "企业业绩",
+                "icon": "",
+                "sort": 3,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{id}/performances/",
+                "component": "system/creditInformation/industryStandard/index",
+                "component_name": "credit/libraries/{id}/performances",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "业绩检索",
+                        "value": "performance:Find",
+                        "api": "/api/credit/performances/",
+                        "method": 0
+                    },
+                    {
+                        "name": "删除",
+                        "value": "performances:Delete",
+                        "api": "/api/credit/performances/{work_id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "performances:Create",
+                        "api": "/api/credit/libraries/{id}/performances/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "performances:Search",
+                        "api": "/api/credit/libraries/{id}/performances/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑业绩",
+                        "value": "performances:Update",
+                        "api": "/api/credit/performances/{work_id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "performances:Retrieve",
+                        "api": "/api/credit/performances/{work_id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "财务",
+                "icon": "",
+                "sort": 4,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{id}/finances/",
+                "component": "system/creditInformation/financialInfor/index",
+                "component_name": "credit/libraries/{id}/finances",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "删除",
+                        "value": "finances:Delete",
+                        "api": "/api/credit/finances/{fin_id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "finances:Create",
+                        "api": "/api/credit/libraries/{id}/finances/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "finances:Search",
+                        "api": "/api/credit/libraries/{id}/finances/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "finances:Update",
+                        "api": "/api/credit/finances/{fin_id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "finances:Retrieve",
+                        "api": "/api/credit/finances/{fin_id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "财务检索",
+                        "value": "finances:Find",
+                        "api": "/api/credit/finances/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "人员",
+                "icon": "",
+                "sort": 5,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{id}/staff/",
+                "component": "system/creditInformation/projectPer/index",
+                "component_name": "credit/libraries/{id}/staff",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "人员检索",
+                        "value": "staff:Find",
+                        "api": "/api/credit/staff/",
+                        "method": 0
+                    },
+                    {
+                        "name": "删除",
+                        "value": "staff:Delete",
+                        "api": "/api/credit/staff/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "staff:Create",
+                        "api": "/api/credit/staff/",
+                        "method": 1
+                    },
+                    {
+                        "name": "更新人员信息",
+                        "value": "staff:Update",
+                        "api": "/api/credit/staff/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "查询",
+                        "value": "staff:Search",
+                        "api": "/api/credit/staff/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "staff:Retrieve",
+                        "api": "/api/credit/staff/{id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "荣誉",
+                "icon": "",
+                "sort": 6,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{credit_id}/honors/",
+                "component": "system/creditInformation/projectPerformance/index",
+                "component_name": "credit/libraries/{credit_id}/honors",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "删除",
+                        "value": "honors:Delete",
+                        "api": "/api/credit/honors/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "honors:Create",
+                        "api": "/api/credit/honors/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "honors:Search",
+                        "api": "/api/credit/honors/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑荣誉",
+                        "value": "honors:Update",
+                        "api": "/api/credit/honors/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "荣誉检索",
+                        "value": "honors:Find",
+                        "api": "/api/credit/honors/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "honors:Retrieve",
+                        "api": "/api/credit/honors/{id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "专利",
+                "icon": "",
+                "sort": 7,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{id}/patents/",
+                "component": "system/creditInformation/enterprisePatent/index",
+                "component_name": "credit/libraries/{id}/patents",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "专利检索",
+                        "value": "patent:Find",
+                        "api": "/api/credit/patents/",
+                        "method": 0
+                    },
+                    {
+                        "name": "删除",
+                        "value": "patents:Delete",
+                        "api": "/api/credit/patents/{pa_id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "patents:Create",
+                        "api": "/api/credit/libraries/{id}/patents/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "patents:Search",
+                        "api": "/api/credit/libraries/{id}/patents/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑专利",
+                        "value": "patents:Update",
+                        "api": "/api/credit/patents/{pa_id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "patents:Retrieve",
+                        "api": "/api/credit/patents/{pa_id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "其他",
+                "icon": "",
+                "sort": 8,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/credit/libraries/{credit_id}/others/",
+                "component": "system/creditInformation/otherDocuments/index",
+                "component_name": "credit/libraries/{credit_id}/others",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button":[
+                    {
+                        "name": "其他材料检索",
+                        "value": "others:Find",
+                        "api": "/api/credit/others/",
+                        "method": 0
+                    },
+                    {
+                        "name": "删除",
+                        "value": "others:Delete",
+                        "api": "/api/credit/libraries/{credit_id}/others/{others_id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "others:Create",
+                        "api": "/api/credit/libraries/{credit_id}/others/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "others:Search",
+                        "api": "/api/credit/libraries/{credit_id}/others/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑其他材料",
+                        "value": "others:Update",
+                        "api": "/api/credit/libraries/{credit_id}/others/{others_id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "others:Retrieve",
+                        "api": "/api/credit/libraries/{credit_id}/others/{others_id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "企业资信信息页",
+                "icon": "",
+                "sort": 9,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/creditInformation/add",
+                "component": "system/creditInformation/add",
+                "component_name": "creditInformation/add",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [],
+                "menu_field": []
+            }
+        ],
+        "menu_button": [
+            {
+                "name": "删除",
+                "value": "libraries:Delete",
+                "api": "/api/credit/libraries/{id}/",
+                "method": 3
+            },
+            {
+                "name": "新增",
+                "value": "libraries:Create",
+                "api": "/api/credit/libraries/",
+                "method": 1
+            },
+            {
+                "name": "查询",
+                "value": "libraries:Search",
+                "api": "/api/credit/libraries/",
+                "method": 0
+            },
+            {
+                "name": "检索资信库",
+                "value": "libraries:Find",
+                "api": "/api/credit/libraries/",
+                "method": 0
+            },
+            {
+                "name": "编辑",
+                "value": "libraries:Update",
+                "api": "/api/credit/libraries/{id}/",
+                "method": 2
+            },
+            {
+                "name": "详情",
+                "value": "libraries:Retrieve",
+                "api": "/api/credit/libraries/{id}/",
+                "method": 0
+            }
+        ],
+        "menu_field": []
+    },
+    {
+        "name": "企业知识库",
+        "icon": "iconfont icon-file",
+        "sort": 3,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/publicKnowledge",
+        "component": "system/publicKnowledge/index",
+        "component_name": "en_knowledge",
+        "status": true,
+        "cache": true,
+        "visible": true,
+        "parent": null,
+        "children": [
+            {
+                "name": "企业知识库列表",
+                "icon": "",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/publicKnowledge/list",
+                "component": "system/publicKnowledge/components/index",
+                "component_name": "publicKnowledge/list",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "上传文档",
+                        "value": "en_documents:Upload",
+                        "api": "/api/knowledge/documents/",
+                        "method": 1
+                    },
+                    {
+                        "name": "删除",
+                        "value": "en_documents:Delete",
+                        "api": "/api/knowledge/documents/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "查询",
+                        "value": "en_documents:Search",
+                        "api": "/api/knowledge/documents/",
+                        "method": 0
+                    },
+                    {
+                        "name": "重新解析",
+                        "value": "en_documents:Reparse",
+                        "api": "/api/knowledge/documents/reparse/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            }
+        ],
+        "menu_button": [
+            {
+                "name": "删除",
+                "value": "en_knowledge:Delete",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 3
+            },
+            {
+                "name": "新增",
+                "value": "en_knowledge:Create",
+                "api": "/api/knowledge/knowledgebase/",
+                "method": 1
+            },
+            {
+                "name": "查询所有",
+                "value": "en_knowledge:Search",
+                "api": "/api/knowledge/knowledgebase/",
+                "method": 0
+            },
+            {
+                "name": "详情",
+                "value": "en_knowledge:Retrieve",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 0
+            },
+            {
+                "name": "重命名",
+                "value": "en_knowledge:Update",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 2
+            }
+        ],
+        "menu_field": []
+    },
+    {
+        "name": "个人知识库",
+        "icon": "iconfont icon-file",
+        "sort": 4,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/personKnowledge",
+        "component": "system/personKnowledge/index",
+        "component_name": "personKnowledge",
+        "status": true,
+        "cache": true,
+        "visible": true,
+        "parent": null,
+        "children": [
+            {
+                "name": "知识库文档",
+                "icon": "",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/personKnowledge/list",
+                "component": "system/personKnowledge/components/index",
+                "component_name": "personKnowledge/list",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "上传文档",
+                        "value": "per-documents:Create",
+                        "api": "/api/knowledge/documents/",
+                        "method": 1
+                    },
+                    {
+                        "name": "删除",
+                        "value": "per-documents:Delete",
+                        "api": "/api/knowledge/documents/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "查询",
+                        "value": "per-documents:Search",
+                        "api": "/api/knowledge/documents/",
+                        "method": 0
+                    },
+                    {
+                        "name": "重新解析",
+                        "value": "per-documents:Reparse",
+                        "api": "/api/knowledge/documents/reparse/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            }
+        ],
+        "menu_button": [
+            {
+                "name": "删除",
+                "value": "per-knowledge:Delete",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 3
+            },
+            {
+                "name": "新增",
+                "value": "per-knowledge:Create",
+                "api": "/api/knowledge/knowledgebase/",
+                "method": 1
+            },
+            {
+                "name": "查询",
+                "value": "per-knowledge:Search",
+                "api": "/api/knowledge/knowledgebase/",
+                "method": 0
+            },
+            {
+                "name": "知识库重命名",
+                "value": "per-knowledge:Update",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 2
+            },
+            {
+                "name": "详情",
+                "value": "per-knowledge:Retrieve",
+                "api": "/api/knowledge/knowledgebase/{id}/",
+                "method": 0
+            }
+        ],
+        "menu_field": []
+    },
+    {
+        "name": "个人图库",
+        "icon": "iconfont icon-crew_feature",
+        "sort": 5,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/api/gallery/galleries/",
+        "component": "system/privateImgManage/index",
+        "component_name": "gallery/galleries",
+        "status": true,
+        "cache": true,
+        "visible": true,
+        "parent": null,
+        "children": [
+            {
+                "name": "图片",
+                "icon": "",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/api/gallery/images/",
+                "component": "/api/gallery/images/",
+                "component_name": "gallery/images",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "删除",
+                        "value": "images:Delete",
+                        "api": "/api/gallery/images/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "新增",
+                        "value": "images:Create",
+                        "api": "/api/gallery/images/",
+                        "method": 1
+                    },
+                    {
+                        "name": "查询",
+                        "value": "images:Search",
+                        "api": "/api/gallery/images/",
+                        "method": 0
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "images:Update",
+                        "api": "/api/gallery/images/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "详情",
+                        "value": "images:Retrieve",
+                        "api": "/api/gallery/images/{id}/",
+                        "method": 0
+                    }
+                ],
+                "menu_field": []
+            }
+        ],
+        "menu_button": [
+                {
+                    "name": "删除",
+                    "value": "galleries:Delete",
+                    "api": "/api/gallery/galleries/{id}/",
+                    "method": 3
+                },
+                {
+                    "name": "新增",
+                    "value": "galleries:Create",
+                    "api": "/api/gallery/galleries/",
+                    "method": 1
+                },
+                {
+                    "name": "查询",
+                    "value": "galleries:Search",
+                    "api": "/api/gallery/galleries/",
+                    "method": 0
+                }
+            ],
+        "menu_field": []
+    },
+    {
+        "name": "我的标书",
+        "icon": "iconfont icon-jiliandongxuanzeqi",
+        "sort": 6,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/documentSet",
+        "component": "system/documentSet/index",
+        "component_name": "documentSet",
+        "status": true,
+        "cache": true,
+        "visible": true,
+        "parent": null,
+        "children": [],
+        "menu_button": [
+            {
+                "name": "删除",
+                "value": "documentSet:Delete",
+                "api": "/api/task_bid/{id}/",
+                "method": 3
+            },
+            {
+                "name": "查询",
+                "value": "documentSet:Search",
+                "api": "/api/task_bid/",
+                "method": 0
+            },
+            {
+                "name": "编辑",
+                "value": "documentSet:Update",
+                "api": "/api/task_bid/{id}/",
+                "method": 2
+            }
+        ],
+        "menu_field": []
+    },
+    {
+        "name": "系统管理",
+        "icon": "iconfont icon-xitongshezhi",
+        "sort": 9,
+        "is_link": false,
+        "is_catalog": true,
+        "web_path": "/system",
+        "component": "",
+        "component_name": "",
+        "status": true,
+        "cache": false,
+        "visible": true,
+        "children": [
+            {
+                "name": "用户管理",
+                "icon": "iconfont icon-icon-",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/user",
+                "component": "system/user/index",
+                "component_name": "user",
+                "status": true,
+                "cache": false,
+                "visible": false,
+                "children": [],
+                "menu_button": [],
+                "menu_field": [
+                    {
+                        "field_name": "avatar",
+                        "title": "头像",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "create_datetime",
+                        "title": "创建时间",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "creator",
+                        "title": "创建人",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "dept",
+                        "title": "所属部门",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "dept_belong_id",
+                        "title": "数据归属部门",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "description",
+                        "title": "描述",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "email",
+                        "title": "邮箱",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "gender",
+                        "title": "性别",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "id",
+                        "title": "Id",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "mobile",
+                        "title": "电话",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "modifier",
+                        "title": "修改人",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "name",
+                        "title": "姓名",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "update_datetime",
+                        "title": "修改时间",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "username",
+                        "title": "用户账号",
+                        "model": "Users"
+                    },
+                    {
+                        "field_name": "user_type",
+                        "title": "用户类型",
+                        "model": "Users"
+                    }
+                ]
+            },
+            {
+                "name": "菜单管理",
+                "icon": "iconfont icon-caidan",
+                "sort": 2,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/menu",
+                "component": "system/menu/index",
+                "component_name": "menu",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "menu:Search",
+                        "api": "/api/system/menu/",
+                        "method": 0
+                    },
+                    {
+                        "name": "单例",
+                        "value": "menu:Retrieve",
+                        "api": "/api/system/menu/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "menu:Create",
+                        "api": "/api/system/menu/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "menu:Update",
+                        "api": "/api/system/menu/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "menu:Delete",
+                        "api": "/api/system/menu/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "查询按钮",
+                        "value": "menu:SearchButton",
+                        "api": "/api/system/menu_button/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增按钮",
+                        "value": "menu:CreateButton",
+                        "api": "/api/system/menu_button/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑按钮",
+                        "value": "menu:UpdateButton",
+                        "api": "/api/system/menu_button/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除按钮",
+                        "value": "menu:DeleteButton",
+                        "api": "/api/system/menu_button/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "上移",
+                        "value": "menu:MoveUp",
+                        "api": "/api/system/menu/move_up/",
+                        "method": 1
+                    },
+                    {
+                        "name": "下移",
+                        "value": "menu:MoveDown",
+                        "api": "/api/system/menu/move_down/",
+                        "method": 1
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "部门管理",
+                "icon": "ele-OfficeBuilding",
+                "sort": 3,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/dept",
+                "component": "system/dept/index",
+                "component_name": "dept",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "dept:Search",
+                        "api": "/api/system/dept/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "dept:Retrieve",
+                        "api": "/api/system/dept/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "获取所有部门",
+                        "value": "dept:SearchAll",
+                        "api": "/api/system/dept/all_dept/",
+                        "method": 0
+                    },
+                    {
+                        "name": "部门顶部信息",
+                        "value": "dept:HeaderInfo",
+                        "api": "/api/system/dept/dept_info/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "dept:Create",
+                        "api": "/api/system/dept/",
+                        "method": 1
+                    },
+                    {
+                        "name": "上移",
+                        "value": "dept:MoveUp",
+                        "api": "/api/system/dept/mode_up/",
+                        "method": 1
+                    },
+                    {
+                        "name": "下移",
+                        "value": "dept:MoveDown",
+                        "api": "/api/system/dept/mode_down/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "dept:Update",
+                        "api": "/api/system/dept/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "dept:Delete",
+                        "api": "/api/system/dept/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "查询",
+                        "value": "user:Search",
+                        "api": "/api/system/user/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "user:Create",
+                        "api": "/api/system/user/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "user:Update",
+                        "api": "/api/system/user/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "user:Delete",
+                        "api": "/api/system/user/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "导出",
+                        "value": "user:Export",
+                        "api": "/api/system/user/export/",
+                        "method": 1
+                    },
+                    {
+                        "name": "导入",
+                        "value": "user:Import",
+                        "api": "/api/system/user/import/",
+                        "method": 1
+                    },
+                    {
+                        "name": "获取导入模板",
+                        "value": "user:ImportTemplate",
+                        "api": "/api/system/user/import/",
+                        "method": 0
+                    },
+                    {
+                        "name": "批量更新模板",
+                        "value": "user:BatchUpdateTemplate",
+                        "api": "/api/system/user/update_template/",
+                        "method": 0
+                    },
+                    {
+                        "name": "重设密码",
+                        "value": "user:ResetPassword",
+                        "api": "/api/system/user/{id}/reset_password/",
+                        "method": 2
+                    },
+                    {
+                        "name": "重置密码",
+                        "value": "user:ResetDefaultPassword",
+                        "api": "/api/system/user/{id}/reset_to_default_password/",
+                        "method": 2
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "角色管理",
+                "icon": "ele-ColdDrink",
+                "sort": 4,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/role",
+                "component": "system/role/index",
+                "component_name": "role",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "role:Search",
+                        "api": "/api/system/role/",
+                        "method": 0
+                    },
+                    {
+                        "name": "单例",
+                        "value": "role:Retrieve",
+                        "api": "/api/system/role/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "role:Create",
+                        "api": "/api/system/role/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "role:Update",
+                        "api": "/api/system/role/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "role:Delete",
+                        "api": "/api/system/role/{id}/",
+                        "method": 3
+                    },
+                    {
+                        "name": "权限配置",
+                        "value": "role:Permission",
+                        "api": "/api/system/role/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "获取所有可授权数据范围的部门",
+                        "value": "role:AllDataRangeDept",
+                        "api": "/api/system/role_menu_button_permision/role_to_dept_all/",
+                        "method": 0
+                    },
+                    {
+                        "name": "获取所有可授权菜单",
+                        "value": "role:AllCanMenu",
+                        "api": "/api/system/role_menu_button_permision/get_role_menu/",
+                        "method": 0
+                    },
+                    {
+                        "name": "获取所有已授权用户",
+                        "value": "role:AllAuthorizedUser",
+                        "api": "/api/system/role/get_role_users/",
+                        "method": 0
+                    },
+                    {
+                        "name": "获取菜单所有可授权按钮",
+                        "value": "role:AllMenuButton",
+                        "api": "/api/system/role_menu_button_permision/get_role_menu_btn_field/",
+                        "method": 0
+                    },
+                    {
+                        "name": "授权菜单",
+                        "value": "role:SetMenu",
+                        "api": "/api/system/role_menu_button_permision/set_role_menu/",
+                        "method": 2
+                    },
+                    {
+                        "name": "授权菜单按钮",
+                        "value": "role:SetMenuButton",
+                        "api": "/api/system/role_menu_button_permision/set_role_menu_btn/",
+                        "method": 2
+                    },
+                    {
+                        "name": "授权数据范围",
+                        "value": "role:SetDataRange",
+                        "api": "/api/system/role_menu_button_permision/set_role_menu_btn_data_range/",
+                        "method": 2
+                    },
+                    {
+                        "name": "获取所有用户",
+                        "value": "role:AllUser",
+                        "api": "/api/system/user/",
+                        "method": 0
+                    },
+                    {
+                        "name": "授权用户予角色",
+                        "value": "role:SetUserRole",
+                        "api": "/api/system/role/{id}/set_role_users/",
+                        "method": 2
+                    }
+                ],
+                "menu_field": [
+                    {
+                        "field_name": "create_datetime",
+                        "title": "创建时间",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "creator",
+                        "title": "创建人",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "dept_belong_id",
+                        "title": "数据归属部门",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "description",
+                        "title": "描述",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "id",
+                        "title": "Id",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "key",
+                        "title": "权限字符",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "modifier",
+                        "title": "修改人",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "name",
+                        "title": "角色名称",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "sort",
+                        "title": "角色顺序",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "status",
+                        "title": "角色状态",
+                        "model": "Role"
+                    },
+                    {
+                        "field_name": "update_datetime",
+                        "title": "修改时间",
+                        "model": "Role"
+                    }
+                ]
+            },
+
+            {
+                "name": "接口白名单",
+                "icon": "ele-SetUp",
+                "sort": 8,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/apiWhiteList",
+                "component": "system/whiteList/index",
+                "component_name": "whiteList",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "parent": 1,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "api_white_list:Search",
+                        "api": "/api/system/api_white_list/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "api_white_list:Retrieve",
+                        "api": "/api/system/api_white_list/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "api_white_list:Create",
+                        "api": "/api/system/api_white_list/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "api_white_list:Update",
+                        "api": "/api/system/api_white_list/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "api_white_list:Delete",
+                        "api": "/api/system/api_white_list/{id}/",
+                        "method": 3
+                    }
+                ],
+                "menu_field": [
+                    {
+                        "field_name": "create_datetime",
+                        "title": "创建时间",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "creator",
+                        "title": "创建人",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "dept_belong_id",
+                        "title": "数据归属部门",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "description",
+                        "title": "描述",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "enable_datasource",
+                        "title": "激活数据权限",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "id",
+                        "title": "Id",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "method",
+                        "title": "接口请求方法",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "modifier",
+                        "title": "修改人",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "update_datetime",
+                        "title": "修改时间",
+                        "model": "ApiWhiteList"
+                    },
+                    {
+                        "field_name": "url",
+                        "title": "url",
+                        "model": "ApiWhiteList"
+                    }
+                ]
+            }
+        ],
+        "menu_button": [],
+        "menu_field": []
+},
+    {
+        "name": "常规配置",
+        "icon": "iconfont icon-configure",
+        "sort": 10,
+        "is_link": false,
+        "is_catalog": true,
+        "web_path": "/generalConfig",
+        "component": "",
+        "component_name": "",
+        "status": true,
+        "cache": false,
+        "visible": true,
+        "parent": null,
+        "children": [
+            {
+                "name": "系统配置",
+                "icon": "iconfont icon-system",
+                "sort": 0,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/config",
+                "component": "system/config/index",
+                "component_name": "config",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "parent": 10,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "system_config:Search",
+                        "api": "/api/system/system_config/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "system_config:Retrieve",
+                        "api": "/api/system/system_config/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "system_config:Create",
+                        "api": "/api/system/system_config/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "system_config:Update",
+                        "api": "/api/system/system_config/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "system_config:Delete",
+                        "api": "/api/system/system_config/{id}/",
+                        "method": 3
+                    }
+                ],
+                "menu_field": []
+            },
+            {
+                "name": "字典管理",
+                "icon": "iconfont icon-dict",
+                "sort": 1,
+                "is_link": false,
+                "is_catalog": false,
+                "web_path": "/dictionary",
+                "component": "system/dictionary/index",
+                "component_name": "dictionary",
+                "status": true,
+                "cache": false,
+                "visible": true,
+                "parent": 10,
+                "children": [],
+                "menu_button": [
+                    {
+                        "name": "查询",
+                        "value": "dictionary:Search",
+                        "api": "/api/system/dictionary/",
+                        "method": 0
+                    },
+                    {
+                        "name": "详情",
+                        "value": "dictionary:Retrieve",
+                        "api": "/api/system/dictionary/{id}/",
+                        "method": 0
+                    },
+                    {
+                        "name": "新增",
+                        "value": "dictionary:Create",
+                        "api": "/api/system/dictionary/",
+                        "method": 1
+                    },
+                    {
+                        "name": "编辑",
+                        "value": "dictionary:Update",
+                        "api": "/api/system/dictionary/{id}/",
+                        "method": 2
+                    },
+                    {
+                        "name": "删除",
+                        "value": "dictionary:Delete",
+                        "api": "/api/system/dictionary/{id}/",
+                        "method": 3
+                    }
+                ],
+                "menu_field": [
+                    {
+                        "field_name": "color",
+                        "title": "颜色",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "create_datetime",
+                        "title": "创建时间",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "creator",
+                        "title": "创建人",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "dept_belong_id",
+                        "title": "数据归属部门",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "description",
+                        "title": "描述",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "id",
+                        "title": "Id",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "is_value",
+                        "title": "是否为value值",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "label",
+                        "title": "字典名称",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "modifier",
+                        "title": "修改人",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "parent",
+                        "title": "父级",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "remark",
+                        "title": "备注",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "sort",
+                        "title": "显示排序",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "status",
+                        "title": "状态",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "type",
+                        "title": "数据值类型",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "update_datetime",
+                        "title": "修改时间",
+                        "model": "Dictionary"
+                    },
+                    {
+                        "field_name": "value",
+                        "title": "字典编号",
+                        "model": "Dictionary"
+                    }
+                ]
+            }
+
+        ],
+        "menu_button": [],
+        "menu_field": []
+    },
+    {
+        "name": "个人中心",
+        "icon": "iconfont icon-jiliandongxuanzeqi",
+        "sort": 1,
+        "is_link": false,
+        "is_catalog": false,
+        "web_path": "/personal",
+        "component": "system/personal/index",
+        "component_name": "personal",
+        "status": true,
+        "cache": true,
+        "visible": false,
+        "parent": null,
+        "children": [],
+        "menu_button": [],
+        "menu_field": []
+    }
+
+]

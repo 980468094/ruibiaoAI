@@ -1,0 +1,44 @@
+睿标AI（Ruibiao AI）
+Copyright 2026 睿标AI Contributors
+
+本项目以 Apache License 2.0 发布，许可证全文见根目录 LICENSE。
+
+--------------------------------------------------------------------
+第三方归属声明
+--------------------------------------------------------------------
+
+本产品包含源自 django-vue3-admin 的代码：
+
+    django-vue3-admin
+    https://gitee.com/huge-dream/django-vue3-admin
+    Copyright 2021 李强
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+许可证全文见 LICENSES/Apache-2.0.txt。
+
+本产品在构建镜像时会从 GitHub 官方 npm 包（@github/copilot）安装
+GitHub Copilot CLI，仓库本身不存放该二进制。该 CLI 是 GitHub 的专有
+软件，使用需自行具备 GitHub Copilot 订阅，其使用与再分发受
+《GitHub Copilot CLI License》约束，许可证全文见
+LICENSES/GitHub-Copilot-CLI-LICENSE.md。
+
+--------------------------------------------------------------------
+商标
+--------------------------------------------------------------------
+
+「睿标AI」「Ruibiao AI」名称、Logo 及相关标识为本项目维护者的商标或
+商业标识。Apache License 2.0 第 6 条不授予商标许可：你可以使用本项目
+代码，但不得以本项目名义宣传或暗示官方背书。
+
+其他第三方组件的版权与许可证见 THIRD_PARTY_LICENSES.md。

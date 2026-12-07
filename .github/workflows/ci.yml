@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: 后端检查（Python 3.12）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # mysqlclient 需要系统库编译
+      - name: 安装系统依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config default-libmysqlclient-dev
+
+      # uv.lock 是权威锁文件；--frozen 保证 CI 装的版本与发布一致
+      - name: 安装 Python 依赖
+        working-directory: backend
+        run: |
+          pip install uv
+          uv sync --frozen --no-dev
+
+      - name: 语法编译检查
+        working-directory: backend
+        run: python -m compileall -q . -x '\.venv'
+
+      # check 不会连接数据库；模型/URL/中间件配置错误在这里暴露
+      - name: Django 配置检查
+        working-directory: backend
+        run: .venv/bin/python manage.py check
+
+  frontend:
+    name: 前端构建（Node 20）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: 安装依赖
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: 生产构建
+        working-directory: web
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: pnpm build

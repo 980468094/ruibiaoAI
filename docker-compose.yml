@@ -1,0 +1,292 @@
+# ============================================================
+# 睿标AI Docker Compose 部署（all-in-one 自包含）
+#
+# 一键部署: ./deploy.sh docker
+# 启动: docker compose up -d
+# 停止: docker compose down
+# 日志: docker compose logs -f
+# 重建: ./deploy.sh docker [backend|frontend|all]
+#
+# ⚠️ 镜像名默认 ruibiao-backend / ruibiao-frontend，可用 BACKEND_IMAGE / FRONTEND_IMAGE 覆盖；
+#    回滚：./deploy.sh rollback backend|frontend [tag]
+#
+# 基础设施默认容器化（mysql/redis/milvus/embedding），
+# 通过根目录 .env 可切换到外部服务（RDS / 外部 GPU vLLM 等）：
+#   DATABASE_HOST / REDIS_HOST / MILVUS_HOST / EMBEDDING_MODEL_SERVER
+#
+# 宿主机端口由 ZD_BACKEND_PORT / ZD_FRONTEND_PORT 控制（默认 8041/8040），
+# 容器名带固定前缀，便于在同一台机器上与其他部署共存；服务间仍通过
+# compose 内部服务名互访，不依赖容器名。
+# ============================================================
+
+x-backend-env: &backend-env
+  # 数据库 / Redis 连接统一由 backend/conf/config.ini 配置（已挂载覆盖，见 volumes），
+  # 下方环境变量优先级更高（application/settings.py _get_env），默认指向 compose 内部服务。
+  # 使用外部 RDS/Redis/Milvus 时在 .env 里设置对应变量即可，无需改 config.ini。
+  DATABASE_HOST: "${DATABASE_HOST:-mysql}"
+  DATABASE_PORT: "${DATABASE_PORT:-3306}"
+  DATABASE_NAME: "${DATABASE_NAME:-zd_bid_doc}"
+  DATABASE_USER: "${DATABASE_USER:-root}"
+  DATABASE_PASSWORD: "${MYSQL_ROOT_PASSWORD:?请在 .env 中设置 MYSQL_ROOT_PASSWORD}"
+  REDIS_HOST: "${REDIS_HOST:-redis}"
+  REDIS_PORT: "${REDIS_PORT:-6379}"
+  # 生产环境必须在 .env 里改成强密码；未设置时回退到此默认值（仅适合本地试用）。
+  # redis 容器的 requirepass 与 backend 取值必须一致。
+  REDIS_PASSWORD: "${REDIS_PASSWORD:-zd_redis_2026}"
+  MILVUS_URL: "http://${MILVUS_HOST:-milvus}:19530"
+  MILVUS_USER: "${MILVUS_USER:-root}"
+  MILVUS_PASSWORD: "${MILVUS_PASSWORD:-milvus}"
+  MILVUS_DB: "${MILVUS_DB:-default}"
+  EMBEDDING_MODEL_NAME: "${EMBEDDING_MODEL_NAME:-BAAI/bge-large-zh-v1.5}"
+  EMBEDDING_MODEL_SERVER: "${EMBEDDING_MODEL_SERVER:-http://embedding:7997}"
+  EMBEDDING_DIMENSION: "${EMBEDDING_DIMENSION:-1024}"
+
+services:
+  # ---- MySQL 8.0（业务库，全新空库，backend 启动时自动建表+种子数据）----
+  mysql:
+    image: mysql:8.0.42
+    # 项目钉 Django<6.1（requirements.txt 注释），MySQL 8.0 兼容；钉住小版本防漂移
+    container_name: zd-v2-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?请在 .env 中设置 MYSQL_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-zd_bid_doc}"
+      TZ: "Asia/Shanghai"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # ---- Redis 7（缓存 + Celery broker/result backend）----
+  redis:
+    image: redis:7.2-alpine
+    container_name: zd-v2-redis
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-zd_redis_2026}", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-net
+    healthcheck:
+      # compose 变量在解析期展开进命令（容器内没有 REDIS_PASSWORD 环境变量）
+      test: ["CMD-SHELL", "redis-cli -a '${REDIS_PASSWORD:-zd_redis_2026}' ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # ---- Milvus standalone（向量库，官方 v2.6 三容器结构：etcd + minio + standalone）----
+  milvus-etcd:
+    image: quay.io/coreos/etcd:v3.5.25
+    container_name: zd-v2-milvus-etcd
+    restart: unless-stopped
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    volumes:
+      - etcd-data:/etcd
+    command: etcd -advertise-client-urls=http://milvus-etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    networks:
+      - app-net
+
+  milvus-minio:
+    # Milvus 官方 compose 配套镜像（docker.io/minio/minio 在部分国内网络 403，milvusdb 下的可达）
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: zd-v2-milvus-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - milvus-minio-data:/minio_data
+    # 映射到宿主机，供其他服务器访问 S3 API(9000) 与 Web 控制台(9001)
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: minio server /minio_data --address ":9000" --console-address ":9001"
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  milvus:
+    image: milvusdb/milvus:v2.6.25
+    container_name: zd-v2-milvus
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: milvus-etcd:2379
+      MINIO_ADDRESS: milvus-minio:9000
+      MINIO_REGION: us-east-1
+      TZ: "Asia/Shanghai"
+    volumes:
+      - milvus-data:/var/lib/milvus
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 5
+
+  # ---- Embedding CPU 服务（OpenAI 兼容 /embeddings，1024 维）----
+  # ⚠️ infinity v2 默认 url_prefix 为空：实际路径是 /embeddings、/models（不是 /v1/embeddings），
+  # EMBEDDING_MODEL_SERVER 填 http://embedding:7997 即可（langchain 会拼 /embeddings）。
+  # 首次启动从 hf-mirror 下载 bge-large-zh-v1.5（~1.3GB）并做 CPU 加载，需数分钟；
+  # 模型缓存在 embedding-models 卷中持久化，重启不再下载。
+  # 需要更高吞吐时在 .env 里把 EMBEDDING_MODEL_SERVER 指回外部 GPU vLLM。
+  embedding:
+    image: michaelf34/infinity:latest-cpu
+    container_name: zd-v2-embedding
+    restart: unless-stopped
+    command: v2 --model-id BAAI/bge-large-zh-v1.5 --engine torch --port 7997
+    environment:
+      HF_ENDPOINT: "https://hf-mirror.com"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - embedding-models:/app/.cache
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7997/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 300s
+
+  # ---- 后端 Django (uvicorn application.asgi:application) ----
+  backend:
+    build:
+      context: ./backend
+      # 版本信息随镜像落盘（docker inspect 可见），由 deploy.sh 注入。
+      # ⚠️ 只用在 Dockerfile 末尾的 LABEL 上，不能提前到依赖层之前，否则每次发布
+      #    都会让 pip/torch 等缓存全部失效（整包重建约 2 小时）。
+      args:
+        APP_VERSION: "${APP_VERSION:-dev}"
+        GIT_SHA: "${GIT_SHA:-unknown}"
+    # 镜像名可用 BACKEND_IMAGE 覆盖（同机多套部署时用它隔离 tag）
+    image: "${BACKEND_IMAGE:-ruibiao-backend}:${IMAGE_TAG:-latest}"
+    container_name: zd-v2-backend
+    restart: unless-stopped
+    ports:
+      # 宿主机端口经 .env 的 ZD_BACKEND_PORT 调整（与已有部署并行时避让 8041）；
+      # 容器内始终 8041
+      - "${ZD_BACKEND_PORT:-8041}:8041"
+    networks:
+      - app-net
+    environment:
+      <<: *backend-env
+      # 环境标识：local / production
+      DJANGO_ENVIRONMENT: "${DJANGO_ENVIRONMENT:-production}"
+      # uvicorn worker 进程数。默认 1：写正文的暂停注册表是进程内的
+      # （zhibiao/views/write_pause.py），多 worker 会让「暂停」落到非流进程而失效。
+      # 需要更高并发再调大（无需重建镜像，改此值后 docker compose up -d 即可）。
+      UVICORN_WORKERS: "${UVICORN_WORKERS:-1}"
+      TZ: "Asia/Shanghai"
+    volumes:
+      # 持久化上传文件和数据
+      - ./backend/media:/app/media
+      - ./backend/static:/app/static
+      # 配置文件：修改 backend/conf/config.ini 后重启后端即生效（无需重建镜像）
+      - ./backend/conf/config.ini:/app/conf/config.ini
+      # 日志目录：宿主机 ./logs 挂载到容器 /app/logs（同步脚本/--retry 在容器内读日志）
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8041/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+      embedding:
+        condition: service_healthy
+
+  # ---- Celery Worker（异步任务）----
+  # 承载的任务队列：知识库文档解析（knowledge_base.tasks）/ 图库图片信息抽取
+  # （media_gallery.tasks）/ 异步导出（dvadmin import_export_mixin）。
+  # ⚠️ 不跑这个容器，.delay() 只会把任务投进 Redis 而无人消费，HTTP 接口却照常返回
+  #    「成功」，表现为知识库文档永远卡在「正在处理中...」等静默失效。
+  celery:
+    # 复用 backend 镜像，只换启动命令。改后端代码后需 docker compose build backend。
+    # 必须与 backend 的 image 表达式完全一致，否则回滚时两者会跑在不同 release 上。
+    image: "${BACKEND_IMAGE:-ruibiao-backend}:${IMAGE_TAG:-latest}"
+    container_name: zd-v2-celery
+    restart: unless-stopped
+    networks:
+      - app-net
+    environment:
+      <<: *backend-env
+      DJANGO_ENVIRONMENT: "${DJANGO_ENVIRONMENT:-production}"
+      TZ: "Asia/Shanghai"
+    volumes:
+      # 必须与 backend 共用同一份上传文件、静态资源与配置，否则任务读不到源文件
+      - ./backend/media:/app/media
+      - ./backend/static:/app/static
+      - ./backend/conf/config.ini:/app/conf/config.ini
+      - ./logs:/app/logs
+    # 池类型必须用 threads：gevent/eventlet 会 monkey-patch socket，导致 pymilvus 的
+    # gRPC 在构造 MilvusClient / insert 时无限挂起（知识库文档入库卡在 80%）。
+    # 与 settings.CELERY_WORKER_POOL 保持一致；并发度按机器规格调（解析走 mineru + torch，吃内存）。
+    # 暂不加 -B：settings 中无 CELERY_BEAT_SCHEDULE，dvadmin3_celery.settings 亦未启用，beat 无任务可跑。
+    # 计费开启后 settings 会注入 CELERY_BEAT_SCHEDULE（查单/关单/额度过期），由 --beat 驱动。
+    command: celery -A application.celery worker --beat --loglevel=info --concurrency=4 -P threads
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ---- 前端 serve.py (静态文件 + API 代理) ----
+  frontend:
+    build:
+      context: ./web
+      args:
+        # URL 路径始终与线上一致（VITE_API_URL=/zd-api/、VITE_PUBLIC_PATH=/zd/，构建模式为 production）。
+        VITE_BUILD_MODE: production
+        # 版本信息（仅用于 Dockerfile 末尾的 LABEL，不影响构建缓存）
+        APP_VERSION: "${APP_VERSION:-dev}"
+        GIT_SHA: "${GIT_SHA:-unknown}"
+    # 镜像名可用 FRONTEND_IMAGE 覆盖；理由见 backend.image
+    image: "${FRONTEND_IMAGE:-ruibiao-frontend}:${IMAGE_TAG:-latest}"
+    container_name: zd-v2-frontend
+    restart: unless-stopped
+    ports:
+      - "${ZD_FRONTEND_PORT:-8040}:8040"
+    networks:
+      - app-net
+    environment:
+      BACKEND_URL: "http://backend:8041"
+      TZ: "Asia/Shanghai"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  redis-data:
+  etcd-data:
+  milvus-minio-data:
+  milvus-data:
+  embedding-models:

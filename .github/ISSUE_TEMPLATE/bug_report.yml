@@ -1,0 +1,62 @@
+name: Bug 报告
+description: 报告一个可复现的问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先搜索已有 Issue，避免重复。
+        **安全漏洞请勿在此提交**，请按仓库根目录 SECURITY.md 的方式私下报告。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 发生了什么，和期望的行为差在哪里
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 进入「知识库」
+        2. 上传 xxx.pdf
+        3. 等待解析，卡在 80%
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: 相关模块
+      options:
+        - 标书写作
+        - 资信库
+        - 知识库 / 检索
+        - 个人图库
+        - 付费与登录
+        - 系统管理
+        - 部署 / Docker
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与报错
+      description: 浏览器控制台、后端日志或容器日志（`docker compose logs --tail=200 backend celery`）
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: `./deploy.sh status` 里的版本标签，或 git 提交号
+  - type: textarea
+    id: env
+    attributes:
+      label: 运行环境
+      placeholder: |
+        部署方式: docker compose / bare systemd
+        操作系统: Ubuntu 24.04
+        Docker / Python / Node 版本:
+        数据库: 内置 MySQL / 外部 RDS
+        模型服务: 自建 vLLM / 云 API

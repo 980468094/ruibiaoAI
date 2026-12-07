@@ -1,0 +1,19 @@
+# 安装到 /etc/systemd/system/ 后执行 systemctl daemon-reload
+# 路径与 conda 环境名按实际部署修改（示例假定代码在 /opt/ruibiao，环境名为 ruibiao）
+[Unit]
+Description=睿标AI 后端服务
+After=network.target mysqld.service redis.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/ruibiao/backend
+ExecStart=/bin/bash -c 'source ~/.bashrc && conda activate ruibiao && exec uvicorn application.asgi:application --host 0.0.0.0 --port 8041 --workers 8'
+Restart=on-failure
+RestartSec=5s
+StandardOutput=append:/opt/ruibiao/backend/backend.log
+StandardError=append:/opt/ruibiao/backend/backend.log
+
+[Install]
+WantedBy=multi-user.target

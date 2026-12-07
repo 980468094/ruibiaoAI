@@ -1,0 +1,19 @@
+# 安装到 /etc/systemd/system/ 后执行 systemctl daemon-reload
+# 路径与 conda 环境名按实际部署修改（示例假定代码在 /opt/ruibiao，环境名为 ruibiao）
+[Unit]
+Description=睿标AI 前端服务
+After=network.target zd-backend.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/ruibiao/web
+ExecStart=/bin/bash -c 'source ~/.bashrc && conda activate ruibiao && exec python serve.py 8040'
+Restart=on-failure
+RestartSec=5s
+StandardOutput=append:/opt/ruibiao/web/frontend.log
+StandardError=append:/opt/ruibiao/web/frontend.log
+
+[Install]
+WantedBy=multi-user.target

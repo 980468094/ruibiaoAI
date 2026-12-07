@@ -1,0 +1,523 @@
+/*
+ * vue-next-admin 通用图标字体（上游图标项目 id 2298093，随上游 MIT 许可分发）
+ * 原通过 //at.alicdn.com CDN 动态加载，现改为本地随包分发，移除运行时第三方 CDN 依赖。
+ * 使用独立 font-family "iconfont-vn"，与 src/assets/iconfont/（睿标AI 自有图标，
+ * font-family: iconfont）互不覆盖；同名类以本地 iconfont.css 为准（已在此排除）。
+ */
+@font-face {
+  font-family: "iconfont-vn";
+  src: url("./iconfont.woff2") format("woff2"),
+       url("./iconfont.woff") format("woff"),
+       url("./iconfont.ttf") format("truetype");
+  font-display: block;
+}
+
+.icon-diannao101:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e670";
+}
+
+.icon-diannao:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e618";
+}
+
+.icon-diannao1:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e622";
+}
+
+.icon-diannao-shuju:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e63e";
+}
+
+.icon-shoujidiannao:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e62e";
+}
+
+.icon-diannaobangong:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e647";
+}
+
+.icon-LoggedinPC:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e604";
+}
+
+.icon-barcode-qr:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e61e";
+}
+
+.icon-zhongduancanshuchaxun:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e638";
+}
+
+.icon-shouye_dongtaihui:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e606";
+}
+
+.icon-putong:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e603";
+}
+
+.icon-dongtai:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e659";
+}
+
+.icon-wenducanshu-05:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e634";
+}
+
+.icon-zhongduancanshu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e63b";
+}
+
+.icon-tongzhi1:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e63a";
+}
+
+.icon-tongzhi2:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e649";
+}
+
+.icon-tongzhi3:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e648";
+}
+
+.icon-tongzhi4:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60c";
+}
+
+.icon-dianhua:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e615";
+}
+
+.icon-xianshimima:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e63c";
+}
+
+.icon-yincangmima:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e63d";
+}
+
+.icon-shuxing:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e67a";
+}
+
+.icon-juxingkaobei:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e7a5";
+}
+
+.icon-shuxingtu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e685";
+}
+
+.icon-bolangneng:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e745";
+}
+
+.icon-bolangnengshiyanchang:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e746";
+}
+
+.icon--chaifenhang:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6d1";
+}
+
+.icon--chaifenlie:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6d0";
+}
+
+.icon-tupianyulan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e67e";
+}
+
+.icon-15tupianyulan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e624";
+}
+
+.icon-728bianjiqi_zitidaxiao:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e660";
+}
+
+.icon-ziti:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e7b1";
+}
+
+.icon-font-size:before {
+  font-family: "iconfont-vn" !important;
+  content: "\eaef";
+}
+
+.icon-tuodong:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6a8";
+}
+
+.icon-zhongyingwen1:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e7a3";
+}
+
+.icon-fuhao-yingwen:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e714";
+}
+
+.icon-fuhao-zhongwen:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e712";
+}
+
+.icon-diqiu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e689";
+}
+
+.icon-xingqiu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e65c";
+}
+
+.icon-diqiu1:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e631";
+}
+
+.icon-huanjingxingqiu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e617";
+}
+
+.icon-zidingyibuju:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e637";
+}
+
+.icon-dayin:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e612";
+}
+
+.icon-step:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e601";
+}
+
+.icon-30xuanzhongyuanxingfill:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e677";
+}
+
+.icon-shibai:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60b";
+}
+
+.icon-7_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e64d";
+}
+
+.icon-6_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e64e";
+}
+
+.icon-9_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e64f";
+}
+
+.icon-1_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e650";
+}
+
+.icon-5_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e651";
+}
+
+.icon-2_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e654";
+}
+
+.icon-0_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e655";
+}
+
+.icon-3_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e656";
+}
+
+.icon-4_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e657";
+}
+
+.icon-8_round_solid:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e658";
+}
+
+.icon-radio-off-full:before {
+  font-family: "iconfont-vn" !important;
+  content: "\ea6b";
+}
+
+.icon-tongzhi:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e600";
+}
+
+.icon-ditu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e8bc";
+}
+
+.icon-ico:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e646";
+}
+
+.icon-chazhaobiaodanliebiao:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e76a";
+}
+
+.icon-biaodan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e61d";
+}
+
+.icon-siweidaotu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e614";
+}
+
+.icon-jiliandongxuanzeqi:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e616";
+}
+
+.icon-caijian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e611";
+}
+
+.icon-fuwenben:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e7e4";
+}
+
+.icon-fuwenbenkuang:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e66f";
+}
+
+.icon-shangchuan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e663";
+}
+
+.icon-xuanzeqi:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e635";
+}
+
+.icon-fangkuang:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e642";
+}
+
+.icon-gouxuan-weixuanzhong-xianxingfangkuang:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e77b";
+}
+
+.icon-shidu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60a";
+}
+
+.icon-yangan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e67d";
+}
+
+.icon-wendu:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e686";
+}
+
+.icon-zaosheng:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e61c";
+}
+
+.icon-jinridaiban:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60f";
+}
+
+.icon-AIshiyanshi:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e609";
+}
+
+.icon-shenqingkaiban:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e639";
+}
+
+.icon-zhongyingwenqiehuan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e611";
+}
+
+.icon-zhongyingwen:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e605";
+}
+
+.icon-zhongyingzhuanhuan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6a2";
+}
+
+.icon-zhongyingwenyuyan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e609";
+}
+
+.icon-shuju:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e613";
+}
+
+.icon-ico_shuju:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6ff";
+}
+
+.icon-shuju1:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60e";
+}
+
+.icon-fuzhiyemian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e772";
+}
+
+.icon-caozuo-wailian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e711";
+}
+
+.icon-icon-:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e620";
+}
+
+.icon-gerenzhongxin:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e60d";
+}
+
+.icon-caidan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e652";
+}
+
+.icon-neiqianshujuchucun:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e62f";
+}
+
+.icon-shouye:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e653";
+}
+
+.icon-quanxian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e610";
+}
+
+.icon-zujian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e85e";
+}
+
+.icon-crew_feature:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e602";
+}
+
+.icon-gongju:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e62d";
+}
+
+.icon-skin:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e636";
+}
+
+.icon-shixinyuan:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e669";
+}
+
+.icon-webicon318:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e6a9";
+}
+
+.icon-dian:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e608";
+}
+
+.icon-fullscreen:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e623";
+}
+
+.icon-tuichuquanping:before {
+  font-family: "iconfont-vn" !important;
+  content: "\e641";
+}

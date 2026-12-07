@@ -1,0 +1,318 @@
+<template>
+	<div class="dept-user-com-box dept-info">
+		<div class="di-left">
+			<h3>{{ deptInfo.dept_name || '全部' }}</h3>
+			<div class="di-cell">
+				<p>部门负责人：</p>
+				<p class="content">{{ deptInfo.owner || '无' }}</p>
+			</div>
+			<div class="di-cell">
+				<p>部门人数：</p>
+				<p class="content">{{ deptInfo.dept_user || 0 }}人</p>
+			</div>
+			<div class="di-cell">
+				<p>部门简介：</p>
+				<p class="content">{{ deptInfo.description || '无' }}</p>
+			</div>
+			<div class="di-cell">
+				<p>显示子级：</p>
+				<el-switch
+					v-model="isShowChildFlag"
+					inline-prompt
+					active-text="是"
+					inactive-text="否"
+					@change="handleSwitchChange"
+					style="--el-switch-on-color: var(--el-color-primary)"
+				/>
+			</div>
+		</div>
+		<div style="height: 180px; width: 380px" ref="deptCountBar"></div>
+		<div style="height: 180px; width: 200px" ref="deptSexPie"></div>
+	</div>
+
+	<fs-crud ref="crudRef" v-bind="crudBinding" customClass="dept-user-com-box dept-user-com-table">
+		<template #toolbar-left>
+			<!-- 点过部门树之后无法回到「全部用户」，这里补一个清除筛选的入口 -->
+			<el-button v-if="currentDeptId" link type="primary" @click="handleDoRefreshUser('')">显示全部用户</el-button>
+		</template>
+		<template #actionbar-right>
+			<importExcel api="api/system/user/" v-auth="'user:Import'">导入 </importExcel>
+		</template>
+		<template #cell-rowHandle-right="scope">
+          <el-button class="row-handle-btn" type="danger" link size="small" :title="scope.row.id"
+                        @click="del(scope.row)"  style="font-size: 14px;padding: 0px;" v-auth="'user:Delete'">删除</el-button>
+        </template>
+	</fs-crud>
+
+	<el-dialog v-model="resetPwdVisible" title="重设密码" width="400px" draggable :before-close="handleResetPwdClose">
+		<div>
+			<el-input v-model="resetPwdFormState.newPassword" type="password" placeholder="请输入密码" show-password style="margin-bottom: 20px" />
+			<el-input v-model="resetPwdFormState.newPassword2" type="password" placeholder="请再次输入密码" show-password />
+		</div>
+		<template #footer>
+			<span class="dialog-footer">
+				<el-button @click="handleResetPwdClose">取消</el-button>
+				<el-button type="primary" @click="handleResetPwdSubmit"> 保存 </el-button>
+			</span>
+		</template>
+	</el-dialog>
+</template>
+
+<script lang="ts" setup name="user">
+import { ref, reactive, onMounted } from 'vue';
+import { useExpose, useCrud } from '@fast-crud/fast-crud';
+import { createCrudOptions } from './crud';
+import * as echarts from 'echarts';
+import { ECharts, EChartsOption, init } from 'echarts';
+import { getDeptInfoById, resetPwd,DelObj } from './api';
+import { warningNotification, successNotification } from '/@/utils/message';
+import { HeadDeptInfoType } from '../../types';
+import { ElMessage } from 'element-plus';
+import { confirmDelete } from '/@/utils/confirmDelete';
+import importExcel from '/@/components/importExcel/index.vue';
+let deptCountChart: ECharts;
+let deptSexChart: ECharts;
+const del = (row: any) => {
+	confirmDelete(DelObj(row.id), '用户', () => crudExpose.doRefresh());
+};
+// crud组件的ref
+const crudRef = ref();
+// crud 配置的ref
+const crudBinding = ref();
+// 暴露的方法
+const { crudExpose } = useExpose({ crudRef, crudBinding });
+
+let currentDeptId = ref('');
+let deptCountBar = ref();
+let deptSexPie = ref();
+let isShowChildFlag = ref(false);
+let deptInfo = ref<Partial<HeadDeptInfoType>>({});
+let resetPwdVisible = ref(false);
+let resetPwdFormState = reactive({
+	id: 0,
+	newPassword: '',
+	newPassword2: '',
+});
+
+/**
+ * 初始化顶部部门折线图
+ */
+const initDeptCountBarChart = () => {
+	const xAxisData = deptInfo.value.sub_dept_map?.map((item) => item.name) || [];
+	const yAxisData = deptInfo.value.sub_dept_map?.map((item) => item.count) || [];
+
+	const option: EChartsOption = {
+		tooltip: {
+			trigger: 'axis',
+			axisPointer: {
+				type: 'shadow',
+			},
+		},
+		xAxis: {
+			type: 'category',
+			data: xAxisData,
+			axisTick: {
+				alignWithLabel: true,
+			},
+		},
+		yAxis: {
+			type: 'value',
+		},
+		dataZoom: [
+			{
+				type: 'inside',
+			},
+		],
+		grid: {
+			top: '6%',
+			right: '5%',
+			bottom: '10%',
+			left: '10%',
+		},
+		series: [
+			{
+				data: yAxisData,
+				type: 'bar',
+				barWidth: '60%',
+				showBackground: true,
+				itemStyle: {
+					color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+						{ offset: 0, color: '#83bff6' },
+						{ offset: 0.5, color: '#188df0' },
+						{ offset: 1, color: '#188df0' },
+					]),
+				},
+			},
+		],
+	};
+
+	deptCountChart.setOption(option);
+};
+
+/**
+ * 初始化顶部性别统计
+ */
+const initDeptSexPieChart = () => {
+	const option: EChartsOption = {
+		tooltip: {
+			trigger: 'item',
+		},
+		legend: {
+			orient: 'vertical',
+			right: '0%',
+			left: '65%',
+			top: 'center',
+			itemWidth: 12,
+			itemHeight: 12,
+		},
+		series: [
+			{
+				type: 'pie',
+				radius: '65%',
+				center: ['32%', '50%'],
+				label: {
+					show: false,
+					position: 'center',
+				},
+				color: ['#188df0', '#f56c6c', '#dcdfe6'],
+				data: [
+					{ value: deptInfo.value.gender?.male || 0, name: '男' },
+					{ value: deptInfo.value.gender?.female || 0, name: '女' },
+					{ value: deptInfo.value.gender?.unknown || 0, name: '未知' },
+				],
+			},
+		],
+	};
+	deptSexChart.setOption(option);
+};
+
+/**
+ * 获取顶部部门信息
+ */
+const getDeptInfo = async () => {
+	const res = await getDeptInfoById(currentDeptId.value, isShowChildFlag.value ? '1' : '0');
+	if (res?.code === 2000) {
+		deptInfo.value = res.data;
+		initDeptCountBarChart();
+		initDeptSexPieChart();
+	}
+};
+
+/**
+ * 部门切换刷新用户列表
+ */
+const handleDoRefreshUser = (id: string) => {
+	currentDeptId.value = id;
+	crudExpose.doSearch({ form: { dept: id } });
+	getDeptInfo();
+};
+
+const handleSwitchChange = () => {
+	handleDoRefreshUser(currentDeptId.value);
+};
+
+const handleResetPwdOpen = ({ id }: { id: number }) => {
+	resetPwdFormState.id = id;
+	resetPwdVisible.value = true;
+};
+const handleResetPwdClose = () => {
+	resetPwdVisible.value = false;
+	resetPwdFormState.id = 0;
+	resetPwdFormState.newPassword = '';
+	resetPwdFormState.newPassword2 = '';
+};
+const handleResetPwdSubmit = async () => {
+	if (!resetPwdFormState.id) {
+		warningNotification('请选择用户！');
+		return;
+	}
+	if (!resetPwdFormState.newPassword || !resetPwdFormState.newPassword2) {
+		warningNotification('请输入密码！');
+		return;
+	}
+	if (resetPwdFormState.newPassword !== resetPwdFormState.newPassword2) {
+		warningNotification('两次输入密码不一致');
+		return;
+	}
+	const pwdRegex = new RegExp('(?=.*[0-9])(?=.*[a-zA-Z]).{8,30}');
+	if (!pwdRegex.test(resetPwdFormState.newPassword) || !pwdRegex.test(resetPwdFormState.newPassword2)) {
+		warningNotification('您的密码复杂度太低(密码中必须包含字母、数字)');
+		return;
+	}
+	// 密码口径（2026-09 收口）：前端统一提交明文，后端 reset_password 内 md5 后落库
+	const res = await resetPwd(resetPwdFormState.id, {
+		newPassword: resetPwdFormState.newPassword,
+		newPassword2: resetPwdFormState.newPassword2,
+	});
+
+	if (res?.code === 2000) {
+		successNotification(res.msg || '修改成功！');
+		handleResetPwdClose();
+	}
+};
+
+onMounted(() => {
+	deptCountChart = init(deptCountBar.value as HTMLElement);
+	deptSexChart = init(deptSexPie.value as HTMLElement);
+	getDeptInfo();
+  crudExpose.doRefresh();
+});
+
+defineExpose({
+	handleDoRefreshUser,
+});
+
+// 你的crud配置
+const { crudOptions } = createCrudOptions({ crudExpose, context: { getDeptInfo, isShowChildFlag, handleResetPwdOpen } });
+
+// 初始化crud配置
+const { resetCrudOptions } = useCrud({
+	crudExpose,
+	crudOptions,
+	context: {},
+});
+</script>
+
+<style lang="scss" scoped>
+.dept-user-com-box {
+	padding: 0 10px;
+	border-radius: 8px 0 0 8px;
+	box-sizing: border-box;
+	background-color: #fff;
+}
+.dept-user-com-table {
+	height: calc(100% - 200px);
+}
+.dept-info {
+	width: 100%;
+	height: 200px;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	margin-bottom: 10px;
+
+	.di-left {
+		h3 {
+			font-size: 18px;
+			font-weight: 900;
+		}
+		.di-cell {
+			margin-top: 6px;
+			display: flex;
+			align-items: center;
+
+			p:nth-child(1) {
+				display: block;
+				width: 85px;
+				text-align: left;
+			}
+			.content {
+				max-width: 120px;
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+		}
+	}
+}
+</style>
