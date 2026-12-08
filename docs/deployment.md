@@ -211,5 +211,10 @@ systemctl enable --now zd-backend zd-frontend
 `model_server` 时 Copilot 会报 `Custom provider base URL is required but not set`，
 每个节点重试 3 次后返回空结果。
 
+**报 `No GitHub OAuth token or Copilot HMAC key provided`** — 说明会话没拿到自定义
+provider，回落到 GitHub 默认通道。本项目**不需要 GitHub 账号或 Copilot 订阅**：确认
+`config.ini` 的 `[llm]` 三段 `model_server` / `model_name` / `api_key` 都已填写，SDK 就会
+用你的 OpenAI 兼容端点。
+
 **首次启动很慢** — embedding 服务首次要下载 bge-large-zh-v1.5（约 1.3GB），CPU 加载需要数分钟，
 健康检查 `start_period` 已设为 300s；模型缓存在 volume 中，重启不再下载。

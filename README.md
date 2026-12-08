@@ -150,9 +150,12 @@ docs/              部署、开发与设计文档
 
 ## 已知限制
 
-- **写作运行时依赖 GitHub Copilot CLI**：正文生成通过该 CLI 承载会话，镜像构建时从官方 npm
-  包自动安装，仓库不存放二进制。它是 GitHub 的专有软件，使用需遵守
-  [其许可证](LICENSES/GitHub-Copilot-CLI-LICENSE.md)，通常需要 GitHub Copilot 订阅。
+- **写作运行时依赖 GitHub Copilot CLI**：带工具的章节解析与改写由该 CLI 承载会话，镜像构建时从
+  官方 npm 包自动安装，仓库不存放二进制。它是 GitHub 的专有软件，使用需遵守
+  [其许可证](LICENSES/GitHub-Copilot-CLI-LICENSE.md)（不可修改，再分发有条件）。
+  模型侧不受限制：`config.ini` 的 `[llm]` 填好 `model_server` / `model_name` / `api_key` 后，
+  会话即以自定义 OpenAI 兼容 provider 运行，**无需 GitHub 账号或 Copilot 订阅**；
+  仅在未配置 provider 时才会回落到需要 GitHub 认证的默认通道。
 - **数据库迁移文件不入库**：容器启动时自动 `makemigrations && migrate`；bare 模式需手动执行，
   否则新增字段会导致硬故障。取舍与背景见 [AGENTS.md](AGENTS.md)。
 - **PDF 解析依赖 MinerU 云 API**（[mineru.net](https://mineru.net)），需自备 token 并遵守其条款。

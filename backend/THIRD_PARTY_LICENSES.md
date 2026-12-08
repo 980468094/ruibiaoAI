@@ -36,7 +36,7 @@
 **GitHub Copilot CLI**（npm 包 `@github/copilot`，`backend/Dockerfile` 的 `ARG COPILOT_CLI_VERSION` 钉死版本）为 GitHub 的专有软件，适用《GitHub Copilot CLI License》（全文见 `LICENSES/GitHub-Copilot-CLI-LICENSE.md`）。
 
 - **仓库不存放该二进制**：它体积 170MB，超过 GitHub 单文件 100MB 上限，且属于第三方专有软件。镜像构建时从官方 npm 包安装，作为应用的一部分使用，不对外单独分发。
-- **使用需自备 GitHub Copilot 订阅**，并按该许可证第 8 条遵守 GitHub 服务条款与 Copilot 条款。
+- **无需 GitHub 账号或 Copilot 订阅**：应用通过自定义 OpenAI 兼容 provider 调用模型（`config.ini` 的 `[llm]` 段），不经过 GitHub 服务。仅当未配置 provider 时，会话才回落到需要 GitHub 认证的默认通道；此种情况下仍按该许可证第 8 条遵守 GitHub 服务条款与 Copilot 条款。
 - 升级版本时需核对新版本 `LICENSE.md` 是否变化，并同步本目录下的许可证文本。
 - 应用自身以 Apache-2.0 发布（见根目录 `LICENSE`），与本组件相互独立。
 
